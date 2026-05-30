@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú Familiar 🍽️</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --alex:        #DC2626;
+    --alex-light:  #FEF2F2;
+    --alex-mid:    #FECACA;
+    --maria:       #1D4ED8;
+    --maria-light: #EFF6FF;
+    --maria-mid:   #BFDBFE;
+    --lea:         #16A34A;
+    --lea-light:   #F0FDF4;
+    --lea-mid:     #BBF7D0;
+    --raquel:      #EA580C;
+    --raquel-light:#FFF7ED;
+    --raquel-mid:  #FED7AA;
+    --consuelo:    #7C3AED;
+    --consuelo-light:#F5F3FF;
+    --ink:         #1C1917;
+    --ink-soft:    #44403C;
+    --ink-faint:   #78716C;
+    --border:      #E7E5E4;
+    --bg:          #FAFAF9;
+    --white:       #FFFFFF;
+    --shadow:      0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md:   0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: white;
+    padding: 28px 24px 24px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .header-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .header-title span { color: #FCD34D; }
+  .semana-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ── PERSONAS BAR ────────────────────────────────── */
+  .personas-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    box-shadow: var(--shadow);
+  }
+  .personas-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .persona-chip {
+    display: flex; align-items: center; gap: 6px;
+    border-radius: 100px; padding: 5px 12px;
+    font-size: 12px; font-weight: 600;
+    border: 1.5px solid transparent;
+  }
+  .chip-alex     { background: var(--alex-light);     color: var(--alex);     border-color: var(--alex-mid); }
+  .chip-maria    { background: var(--maria-light);    color: var(--maria);    border-color: var(--maria-mid); }
+  .chip-lea      { background: var(--lea-light);      color: var(--lea);      border-color: var(--lea-mid); }
+  .chip-raquel   { background: var(--raquel-light);   color: var(--raquel);   border-color: var(--raquel-mid); }
+  .chip-consuelo { background: var(--consuelo-light); color: var(--consuelo); border-color: #DDD6FE; }
+
+  /* ── MAIN ────────────────────────────────────────── */
+  main {
+    max-width: 900px; margin: 0 auto;
+    padding: 24px 16px 48px;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+
+  /* ── SECTION ─────────────────────────────────────── */
+  .section { background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); }
+  .section-header {
+    padding: 12px 18px;
+    font-family: 'Fraunces', serif;
+    font-size: 16px; font-weight: 700;
+    color: white; display: flex; align-items: center; gap: 8px;
+  }
+  .sh-planning { background: #2C3E50; }
+  .sh-comidas  { background: var(--alex); }
+  .sh-cenas    { background: var(--maria); }
+  .sh-raquel   { background: var(--raquel); }
+
+  /* ── TABLE ───────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    padding: 9px 12px; text-align: left;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--ink-soft);
+    background: #F5F4F3; border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: middle; line-height: 1.4;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #FAFAF9; }
+  .day-cell { font-weight: 700; font-size: 12px; white-space: nowrap; }
+
+  /* ── PLANNING ────────────────────────────────────── */
+  .alex-cell  { color: var(--alex);  font-weight: 600; font-size: 12px; }
+  .maria-cell { color: var(--maria); font-weight: 600; font-size: 12px; }
+  .lea-cell   { color: var(--lea);   font-weight: 600; font-size: 12px; }
+  .viaje-cell { color: #9CA3AF; font-style: italic; font-size: 12px; }
+  .nota-planning {
+    display: inline-block; margin-top: 4px;
+    background: var(--consuelo-light); color: var(--consuelo);
+    border-radius: 4px; padding: 2px 7px;
+    font-size: 11px; font-weight: 600;
+  }
+
+  /* ── COMIDAS ─────────────────────────────────────── */
+  .plato-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .plato-nombre { font-weight: 700; font-size: 13px; }
+  .plato-desc { font-size: 11px; color: var(--ink-faint); font-style: italic; }
+  .nota-especial {
+    display: inline-block; margin-top: 4px;
+    background: var(--consuelo-light); color: var(--consuelo);
+    border-radius: 4px; padding: 2px 7px;
+    font-size: 11px; font-weight: 600;
+  }
+  .check-alex  { text-align: center; color: var(--alex);  font-size: 16px; }
+  .check-maria { text-align: center; color: var(--maria); font-size: 16px; }
+  .cross-cell  { text-align: center; color: #9CA3AF; font-size: 12px; font-style: italic; }
+
+  /* ── CENAS ───────────────────────────────────────── */
+  .cocinero-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    border-radius: 100px; padding: 3px 9px;
+    font-size: 11px; font-weight: 700;
+  }
+  .badge-alex   { background: var(--alex-light);   color: var(--alex); }
+  .badge-raquel { background: var(--raquel-light);  color: var(--raquel); }
+  .lea-cena-cell {
+    background: var(--lea-light);
+    border-left: 3px solid var(--lea);
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--lea);
+    line-height: 1.35;
+  }
+
+  /* ── INSTRUCCIONES RAQUEL ────────────────────────── */
+  .raquel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0;
+  }
+  .raquel-dia {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .raquel-dia:nth-child(even) { background: var(--raquel-light); }
+  .raquel-dia-header {
+    padding: 9px 14px;
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dia-activo .raquel-dia-header { background: var(--raquel); color: white; }
+  .dia-inactivo .raquel-dia-header { background: #F1F0EF; color: var(--ink-faint); }
+  .raquel-tareas { padding: 10px 14px; display: flex; flex-direction: column; gap: 7px; }
+  .tarea {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 12px; line-height: 1.45;
+  }
+  .tarea-icon {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; margin-top: 1px;
+  }
+  .tarea-cocinar  .tarea-icon { background: #FEF9C3; }
+  .tarea-tupper   .tarea-icon { background: var(--raquel-mid); }
+  .tarea-consuelo .tarea-icon { background: #EDE9FE; }
+  .tarea-alerta   .tarea-icon { background: #FEE2E2; }
+  .tarea-info     .tarea-icon { background: #F3F4F6; }
+  .tarea-texto { flex: 1; color: var(--ink-soft); }
+  .tarea-tupper   .tarea-texto { color: var(--raquel); font-weight: 600; }
+  .tarea-consuelo .tarea-texto { color: var(--consuelo); font-weight: 600; }
+  .tarea-alerta   .tarea-texto { color: var(--alex); font-weight: 700; }
+
+  /* ── GRACIAS ─────────────────────────────────────── */
+  .gracias-bar {
+    background: var(--ink);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(13px, 2vw, 15px);
+    line-height: 1.5;
+    box-shadow: var(--shadow-md);
+  }
+  .gracias-bar span { color: #FCD34D; font-size: 18px; }
+
+  /* ── PASSWORD SCREEN ─────────────────────────────── */
+  #login-screen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .login-box {
+    background: white; border-radius: 16px;
+    padding: 40px 36px; width: 320px;
+    text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+  }
+  .login-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px; font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .login-sub { font-size: 13px; color: var(--ink-faint); margin-bottom: 24px; }
+  .login-input {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid var(--border); border-radius: 8px;
+    font-size: 16px; font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color 0.2s;
+    margin-bottom: 12px; text-align: center; letter-spacing: 3px;
+  }
+  .login-input:focus { border-color: var(--ink); }
+  .login-btn {
+    width: 100%; padding: 12px;
+    background: var(--ink); color: white;
+    border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .login-btn:hover { opacity: 0.85; }
+  .login-error {
+    color: var(--alex); font-size: 12px;
+    margin-top: 8px; display: none;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 600px) {
+    header { padding: 16px; }
+    main { padding: 16px 12px 40px; gap: 16px; }
+    th, td { padding: 8px 10px; }
+    .raquel-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-title">🍽️ Menú Familiar</div>
+    <div class="login-sub">Introduce la contraseña para acceder</div>
+    <input type="password" class="login-input" id="pwd-input" placeholder="••••••" onkeydown="if(event.key==='Enter')checkPwd()">
+    <button class="login-btn" onclick="checkPwd()">Entrar</button>
+    <div class="login-error" id="login-error">Contraseña incorrecta 🙈</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+  <header>
+    <div class="header-inner">
+      <div class="header-title">🍽️ Menú <span>Familiar</span></div>
+      <div class="semana-badge" id="semana-badge">Cargando...</div>
+    </div>
+  </header>
+
+  <div class="personas-bar">
+    <div class="personas-inner">
+      <div class="persona-chip chip-alex">🔴 Alex — Come y cena L–V</div>
+      <div class="persona-chip chip-maria">🔵 María — Come y cena · Sin crudos ni pescado azul</div>
+      <div class="persona-chip chip-lea">🟢 Lea — Solo cena · Blando y troceado</div>
+      <div class="persona-chip chip-raquel">🟠 Raquel — Cocina L–J de 8 a 12h</div>
+      <div class="persona-chip chip-consuelo">🟣 Consuelo — Visita ocasional · Sin queso</div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PLANNING -->
+    <div class="section">
+      <div class="section-header sh-planning">📊 Planning semanal</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>🔴 Alex</th>
+              <th>🔵 María</th>
+              <th>🟢 Lea</th>
+            </tr>
+          </thead>
+          <tbody id="planning-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMIDAS -->
+    <div class="section">
+      <div class="section-header sh-comidas">🍽️ Comidas — Raquel cocina por la mañana · Lea come en guardería</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Menú</th>
+              <th>🔴 Alex</th>
+              <th>🔵 María</th>
+            </tr>
+          </thead>
+          <tbody id="comidas-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CENAS -->
+    <div class="section">
+      <div class="section-header sh-cenas">🌙 Cenas — Lea cena en casa todos los días</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Quién cocina</th>
+              <th>Menú Alex y María</th>
+              <th>🔴 Alex</th>
+              <th>🔵 María</th>
+              <th>🟢 Cena de Lea</th>
+            </tr>
+          </thead>
+          <tbody id="cenas-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RAQUEL -->
+    <div class="section">
+      <div class="section-header sh-raquel">📋 Instrucciones para Raquel</div>
+      <div class="raquel-grid" id="raquel-grid"></div>
+    </div>
+
+    <!-- GRACIAS -->
+    <div class="gracias-bar">
+      <span>👑</span>
+      &nbsp; Raquel, eres tan buena cocinera que Lea ya dice "mamá" pero en realidad está pidiendo tu pollo al horno.
+      ¡Gracias por cuidarnos tanto, sin ti esto sería pan con pan y más pan! 🍞❤️ &nbsp;
+      <span>👑</span>
+    </div>
+  </main>
+</div>
+
+<script>
+  const PASSWORD = 'familia2025';
+
+  function checkPwd() {
+    const val = document.getElementById('pwd-input').value;
+    if (val === PASSWORD) {
+      localStorage.setItem('menu_auth', 'ok');
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+      document.getElementById('pwd-input').value = '';
+    }
+  }
+
+  if (localStorage.getItem('menu_auth') === 'ok') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  }
+
+  const TAREA_ICONS = {
+    cocinar:  '🍳',
+    tupper:   '📦',
+    consuelo: '🟣',
+    alerta:   '⚠️',
+    info:     'ℹ️'
+  };
+
+  fetch('menu-data.json')
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('semana-badge').textContent = '📅 Semana ' + data.semana;
+
+      // PLANNING
+      const pb = document.getElementById('planning-body');
+      data.planning.forEach(d => {
+        const isViaje = d.alex.includes('Viaje');
+        pb.innerHTML += `
+          <tr>
+            <td class="day-cell">${d.dia}</td>
+            <td class="${isViaje ? 'viaje-cell' : 'alex-cell'}">${d.alex}${d.nota ? `<br><span class="nota-planning">${d.nota}</span>` : ''}</td>
+            <td class="maria-cell">${d.maria}</td>
+            <td class="lea-cell">${d.lea}</td>
+          </tr>`;
+      });
+
+      // COMIDAS
+      const cb = document.getElementById('comidas-body');
+      data.comidas.forEach(d => {
+        const alexCell = d.alex
+          ? `<td class="check-alex">✅</td>`
+          : `<td class="cross-cell">${d.alex_nota || '—'}</td>`;
+        cb.innerHTML += `
+          <tr>
+            <td class="day-cell">${d.dia}</td>
+            <td>
+              <div class="plato-wrap">
+                <span class="plato-nombre">${d.emoji} ${d.plato}</span>
+                ${d.descripcion ? `<span class="plato-desc">${d.descripcion}</span>` : ''}
+                ${d.nota_especial ? `<span class="nota-especial">${d.nota_especial}</span>` : ''}
+              </div>
+            </td>
+            ${alexCell}
+            <td class="${d.maria ? 'check-maria' : 'cross-cell'}">${d.maria ? '✅' : '—'}</td>
+          </tr>`;
+      });
+
+      // CENAS
+      const cenb = document.getElementById('cenas-body');
+      data.cenas.forEach(d => {
+        const badgeClass = d.cocinero === 'alex' ? 'badge-alex' : 'badge-raquel';
+        const badgeIcon = d.cocinero === 'alex' ? '🔴 Alex' : '🟠 Raquel';
+        const badgeNote = d.cocinero === 'raquel' ? '<br><small style="font-weight:400;opacity:0.7">deja preparado</small>' : '';
+        cenb.innerHTML += `
+          <tr>
+            <td class="day-cell">${d.dia}</td>
+            <td><span class="cocinero-badge ${badgeClass}">${badgeIcon}</span>${badgeNote}</td>
+            <td><span class="plato-nombre">${d.emoji} ${d.plato}</span></td>
+            <td class="${d.alex ? 'check-alex' : 'cross-cell'}">${d.alex ? '✅' : '✈️'}</td>
+            <td class="${d.maria ? 'check-maria' : 'cross-cell'}">${d.maria ? '✅' : '—'}</td>
+            <td><div class="lea-cena-cell">🟢 ${d.lea_cena}</div></td>
+          </tr>`;
+      });
+
+      // RAQUEL
+      const rg = document.getElementById('raquel-grid');
+      data.instrucciones_raquel.forEach(d => {
+        const activo = d.viene;
+        const tareas = d.tareas.map(t => `
+          <div class="tarea tarea-${t.tipo}">
+            <div class="tarea-icon">${TAREA_ICONS[t.tipo]}</div>
+            <div class="tarea-texto">${t.texto}</div>
+          </div>`).join('');
+        rg.innerHTML += `
+          <div class="raquel-dia ${activo ? 'dia-activo' : 'dia-inactivo'}">
+            <div class="raquel-dia-header">
+              ${activo ? '🟠' : '⚪'} ${d.dia}
+              ${!activo ? '<span style="font-size:11px;opacity:0.6;margin-left:4px">no viene</span>' : ''}
+            </div>
+            <div class="raquel-tareas">${tareas}</div>
+          </div>`;
+      });
+    });
+</script>
+</body>
+</html>

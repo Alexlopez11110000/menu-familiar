@@ -1,0 +1,67 @@
+{
+  "semana": "2 al 6 de junio de 2025",
+  "planning": [
+    { "dia": "Lunes", "alex": "Come + Cena en casa", "maria": "Come + Cena", "lea": "Solo cena", "nota": "" },
+    { "dia": "Martes", "alex": "Come + Cena en casa", "maria": "Come + Cena", "lea": "Solo cena", "nota": "" },
+    { "dia": "Miércoles", "alex": "✈️ Viaje — Dinamarca", "maria": "Come + Cena", "lea": "Solo cena", "nota": "🟣 Posible Consuelo a comer — confirmar el lunes" },
+    { "dia": "Jueves", "alex": "✈️ Viaje — Dinamarca", "maria": "Come + Cena", "lea": "Solo cena", "nota": "" },
+    { "dia": "Viernes", "alex": "Come + Cena en casa", "maria": "Come + Cena", "lea": "Solo cena", "nota": "" }
+  ],
+  "comidas": [
+    { "dia": "Lunes", "emoji": "🫘", "plato": "Lentejas con verduras", "descripcion": "zanahoria, patata, puerro — sin chorizo", "alex": true, "maria": true, "nota_especial": "" },
+    { "dia": "Martes", "emoji": "🍗", "plato": "Pollo al horno con patatas y calabacín", "descripcion": "", "alex": true, "maria": true, "nota_especial": "" },
+    { "dia": "Miércoles", "emoji": "🥗", "plato": "Ensalada de quinoa con aguacate, maíz y zanahoria", "descripcion": "", "alex": false, "alex_nota": "✈️ viaje", "maria": true, "nota_especial": "🟣 Si viene Consuelo: ración extra · ⚠️ SIN QUESO — el plato ya es apto" },
+    { "dia": "Jueves", "emoji": "🦃", "plato": "Pavo a la plancha con arroz salteado y verduras", "descripcion": "", "alex": false, "alex_nota": "✈️ viaje", "maria": true, "nota_especial": "" },
+    { "dia": "Viernes", "emoji": "🍛", "plato": "Pollo al curry con arroz", "descripcion": "Raquel prepara el jueves — gana sabor de un día para otro", "alex": true, "maria": true, "nota_especial": "" }
+  ],
+  "cenas": [
+    { "dia": "Lunes", "cocinero": "alex", "emoji": "🦃", "plato": "Pavo a la plancha con verduras salteadas", "alex": true, "maria": true, "lea_cena": "Lentejas aplastadas con verdura (tupper del mediodía)" },
+    { "dia": "Martes", "cocinero": "alex", "emoji": "🐟", "plato": "Salmón al horno con verduras salteadas", "alex": true, "maria": true, "lea_cena": "Pollo troceado + patata blandita (tupper del mediodía)" },
+    { "dia": "Miércoles", "cocinero": "raquel", "emoji": "🍠", "plato": "Tortilla de boniato", "alex": false, "maria": true, "lea_cena": "Tortilla de boniato troceada (mismo plato)" },
+    { "dia": "Jueves", "cocinero": "raquel", "emoji": "🥗", "plato": "Ensalada tomate, aguacate, feta y huevo cocido", "alex": false, "maria": true, "lea_cena": "Pavo troceado + arroz blandito (tupper del mediodía)" },
+    { "dia": "Viernes", "cocinero": "alex", "emoji": "🍳", "plato": "Revuelto de champiñones y espárragos + tostadas", "alex": true, "maria": true, "lea_cena": "Revuelto de champiñones muy picado + tostada blandita" }
+  ],
+  "instrucciones_raquel": [
+    {
+      "dia": "Lunes", "viene": true,
+      "tareas": [
+        { "tipo": "cocinar", "texto": "Cocinar lentejas con verduras (zanahoria, patata, puerro) sin chorizo — para Alex y María." },
+        { "tipo": "tupper", "texto": "TUPPER LEA: Apartar porción bien aplastada para Lea — cena del lunes. Etiquetar nevera." },
+        { "tipo": "consuelo", "texto": "CONSUELO: Preguntar a Consuelo si viene a comer el miércoles y confirmar a María." }
+      ]
+    },
+    {
+      "dia": "Martes", "viene": true,
+      "tareas": [
+        { "tipo": "cocinar", "texto": "Hornear pollo con patatas y calabacín — para Alex y María." },
+        { "tipo": "tupper", "texto": "TUPPER LEA: Apartar pechuga troceada muy fina + patata blandita — cena del martes." },
+        { "tipo": "cocinar", "texto": "Preparar tortilla de boniato bien cuajada para cena del miércoles (María y Lea). Guardar en tupper etiquetado." }
+      ]
+    },
+    {
+      "dia": "Miércoles", "viene": true,
+      "tareas": [
+        { "tipo": "cocinar", "texto": "Preparar ensalada de quinoa para María: quinoa + maíz + zanahoria rallada. Aguacate aparte con nota 'añadir justo antes'." },
+        { "tipo": "consuelo", "texto": "CONSUELO: Si viene, hacer ración extra. Plato apto — sin queso." },
+        { "tipo": "cocinar", "texto": "Dejar preparado cena del jueves (María): cocer 2 huevos, trocear tomate, desmigar feta — todo separado. Aguacate lo añade María." },
+        { "tipo": "tupper", "texto": "TUPPER LEA: Apartar pavo + arroz blandito troceado del jueves para cena del jueves de Lea." },
+        { "tipo": "alerta", "texto": "⚠️ Último día antes del viaje de Alex — dejar TODO bien etiquetado en nevera." }
+      ]
+    },
+    {
+      "dia": "Jueves", "viene": true,
+      "tareas": [
+        { "tipo": "cocinar", "texto": "Cocinar pavo a la plancha con arroz salteado y verduras — para María." },
+        { "tipo": "tupper", "texto": "TUPPER LEA: Apartar pavo muy troceado + arroz blandito — cena del jueves. Etiquetar." },
+        { "tipo": "cocinar", "texto": "Preparar pollo al curry con arroz para comida del viernes. Guardar en tupper etiquetado — gana sabor de un día para otro." }
+      ]
+    },
+    {
+      "dia": "Viernes", "viene": false,
+      "tareas": [
+        { "tipo": "info", "texto": "Raquel no viene. Alex calienta el pollo al curry preparado el jueves." },
+        { "tipo": "info", "texto": "Cena: Alex cocina revuelto de champiñones y espárragos + tostadas. Para Lea: revuelto muy picado + tostada blandita." }
+      ]
+    }
+  ]
+}
